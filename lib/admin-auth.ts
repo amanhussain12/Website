@@ -1,0 +1,2 @@
+import 'server-only';import {createClient} from './supabase/server';import {redirect} from 'next/navigation';
+export async function requireAdmin(){if(!process.env.NEXT_PUBLIC_SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL.includes('YOUR_PROJECT'))redirect('/admin/login');const db=createClient();const {data:{user}}=await db.auth.getUser();if(!user)redirect('/admin/login');const {data,error}=await db.rpc('is_site_admin');if(error||data!==true)redirect('/admin/login?denied=1');return {db,user}}

@@ -1,0 +1,1 @@
+import {requireAdmin} from '@/lib/admin-auth';import AdminCMS from '@/components/AdminCMS';export default async function Admin({searchParams}:{searchParams:{section?:string;project?:string}}){await requireAdmin();return <AdminCMS section={searchParams.section||'site_settings'}/>}

@@ -1,0 +1,1270 @@
+/* Huzaifa portfolio — consolidated Bold layout and hero depth.
+   REPLACE components/BoldHero.css completely. No additive overrides. */
+
+.hz-hero {
+  --hero-mouse-x: 0px;
+  --hero-mouse-y: 0px;
+  --hero-text-x: 0px;
+  --hero-text-y: 0px;
+  --hero-person-x: 0px;
+  --hero-person-y: 0px;
+  perspective: 1200px;
+}
+
+/* Independent translate preserves GSAP's transform on these elements. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hz-hero[data-mode="fine"] .hz-ink-canvas,
+  .hz-hero[data-mode="fine"] .hz-ink-fallback {
+    translate: var(--hero-mouse-x) var(--hero-mouse-y);
+  }
+  .hz-hero[data-mode="fine"] .hz-fine-content,
+  .hz-hero[data-mode="fine"] .hz-fine-bottom {
+    translate: var(--hero-text-x) var(--hero-text-y);
+  }
+  .hz-hero[data-mode="fine"] .hz-portrait-stage,
+  .hz-hero[data-mode="bold"] .hz-bold-subject {
+    translate: var(--hero-person-x) var(--hero-person-y);
+  }
+  .hz-hero[data-mode="bold"] .hz-bold-words,
+  .hz-hero[data-mode="bold"] .hz-bold-info {
+    translate: var(--hero-text-x) var(--hero-text-y);
+  }
+}
+
+/* Bold color system. Fine backgrounds and shader are untouched. */
+.hz-hero[data-mode="bold"] {
+  --hz-bg: #f7f5f0;
+  --hz-text: #0a0a0a;
+  background: #f7f5f0 !important;
+  color: #0a0a0a !important;
+  overflow: hidden;
+}
+
+.hz-site-frame:has(.hz-hero[data-mode="bold"]) .hz-header {
+  color: #0a0a0a;
+  transition: color .4s ease;
+}
+.hz-site-frame:has(.hz-hero[data-mode="bold"]) .hz-header-volume,
+.hz-site-frame:has(.hz-hero[data-mode="bold"]) .hz-menu-button {
+  color: #0b6f73;
+}
+.hz-hero[data-mode="bold"] .hz-ink-canvas,
+.hz-hero[data-mode="bold"] .hz-ink-fallback,
+.hz-hero[data-mode="bold"] .hz-ink-shade,
+.hz-hero[data-mode="bold"] .hz-fine-panel,
+.hz-hero[data-mode="bold"] .hz-fine-bottom,
+.hz-hero[data-mode="bold"] > .hz-portrait-stage { display: none !important; }
+.hz-hero[data-mode="fine"] .hz-bold-panel { display: none !important; }
+.hz-hero.hz-mode-changing .hz-fine-panel,
+.hz-hero.hz-mode-changing .hz-bold-panel { display: block !important; }
+
+/* Important: transparent intermediate layers, no blend isolation.
+   The final type must be able to blend with both cream and silhouette. */
+.hz-hero[data-mode="bold"] .hz-bold-panel {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: auto !important;
+  isolation: auto !important;
+  background: transparent !important;
+  color: #0a0a0a;
+  pointer-events: none;
+}
+.hz-hero[data-mode="bold"] .hz-bold-top {
+  position: absolute;
+  inset: 0;
+  z-index: auto;
+}
+.hz-hero[data-mode="bold"] .hz-bold-words {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(54px, 8.5vw, 190px);
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: -.06em;
+  color: #0a0a0a;
+  white-space: nowrap;
+  -webkit-text-stroke: .018em currentColor;
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+.hz-hero[data-mode="bold"] .hz-bold-reveal-mask {
+  display: block;
+  overflow: hidden;
+}
+.hz-hero[data-mode="bold"] .hz-bold-words .hz-bold-reveal-mask {
+  position: absolute;
+  top: 10.6svh;
+}
+.hz-hero[data-mode="bold"] .hz-bold-words .hz-bold-left { left: 2.1vw; }
+.hz-hero[data-mode="bold"] .hz-bold-words .hz-bold-right {
+  left: auto;
+  right: 2.1vw;
+  text-align: right;
+}
+.hz-hero[data-mode="bold"] .hz-bold-words span { display: inline-block; }
+
+.hz-hero[data-mode="bold"] .hz-bold-info {
+  position: absolute;
+  top: 28svh;
+  left: 61.5vw;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  width: min(35vw, 390px);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: #0a0a0a;
+  pointer-events: auto;
+}
+.hz-hero[data-mode="bold"] .hz-bold-info,
+.hz-hero[data-mode="bold"] .hz-bold-info * { color: #0a0a0a; }
+.hz-hero[data-mode="bold"] .hz-bold-info h2 {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: clamp(26px, 2vw, 39px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  font-weight: 400;
+}
+.hz-hero[data-mode="bold"] .hz-bold-description {
+  margin: 0 0 18px;
+  padding: 0;
+  font-size: clamp(16px, 1.13vw, 22px);
+  line-height: 1.12;
+}
+.hz-hero[data-mode="bold"] .hz-bold-location {
+  margin: 0 0 22px;
+  padding: 0;
+  font-size: clamp(16px, 1.13vw, 22px);
+  line-height: 1.15;
+}
+.hz-hero[data-mode="bold"] .hz-bold-origin {
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: clamp(15px, 1.04vw, 20px);
+}
+.hz-hero[data-mode="bold"] .hz-bold-cta {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  font-size: clamp(15px, 1.04vw, 20px);
+  pointer-events: auto;
+}
+.hz-hero[data-mode="bold"] .hz-bold-contact {
+  display: block;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: clamp(13px, .83vw, 18px);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+.hz-hero[data-mode="bold"] .hz-bold-info a:hover .hz-roll {
+  transform: translateX(6px);
+  transition: transform .35s ease;
+}
+
+.hz-hero[data-mode="bold"] .hz-bold-subject {
+  position: absolute;
+  z-index: 8;
+  left: 49.5%;
+  bottom: -4svh;
+  width: auto;
+  height: 84svh;
+  aspect-ratio: 1122 / 1402;
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+  pointer-events: none;
+}
+.hz-hero[data-mode="bold"] .hz-bold-subject img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.hz-hero[data-mode="bold"] .hz-bold-silhouette { filter: brightness(0); }
+
+/* Large bottom word: do not set transform: none here; existing JS fits text. */
+.hz-hero[data-mode="bold"] .hz-bold-bottom {
+  position: absolute;
+  z-index: auto !important;
+  top: 73svh;
+  left: 2.1vw;
+  right: 2.1vw;
+  bottom: auto;
+  display: flex;
+  align-items: center;
+  gap: .5vw;
+  margin: 0;
+  background: transparent;
+  overflow: visible;
+  isolation: auto !important;
+  pointer-events: none;
+}
+.hz-hero[data-mode="bold"] .hz-bold-connector {
+  display: block;
+  flex: 0 0 13.1vw;
+  width: 13.1vw;
+  height: clamp(12px, 2.3svh, 22px);
+  background: #0a0a0a;
+  transform-origin: left;
+}
+.hz-hero[data-mode="bold"] .hz-fit-container {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 19svh;
+  overflow: visible;
+  isolation: auto !important;
+}
+.hz-hero[data-mode="bold"] .hz-bottom-mask {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: auto !important;
+}
+.hz-hero[data-mode="bold"] .hz-bottom-mask > span {
+  display: inline-block;
+  flex-shrink: 0;
+  width: max-content;
+  max-width: none;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(80px, 12.6vw, 260px);
+  line-height: .95;
+  letter-spacing: -.065em;
+  font-weight: 400;
+  white-space: nowrap;
+  -webkit-text-stroke: .016em currentColor;
+  paint-order: stroke fill;
+  transform-origin: left center;
+  color: #ffffff;
+  mix-blend-mode: difference;
+  /* No opacity/filter/isolation on ancestors of this blend layer. */
+}
+.hz-hero[data-mode="bold"] .hz-bottom-fit-text {
+  display: inline-block;
+  width: max-content;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  transform-origin: left center;
+}
+@supports not (mix-blend-mode: difference) {
+  .hz-hero[data-mode="bold"] .hz-bottom-mask > span {
+    color: #0a0a0a;
+  }
+}
+
+.hz-hero[data-mode="bold"] .hz-layout-switch {
+  z-index: 40;
+  left: 71vw;
+  right: auto;
+  bottom: 3svh;
+  color: #0a0a0a;
+  font-size: clamp(13px, .9vw, 17px);
+}
+.hz-hero[data-mode="bold"] .hz-layout-switch > span:first-child,
+.hz-hero[data-mode="bold"] .hz-layout-switch button[aria-pressed="false"] {
+  color: #999;
+  opacity: 1;
+}
+.hz-hero[data-mode="bold"] .hz-layout-switch button[aria-pressed="true"] {
+  color: #0a0a0a;
+  opacity: 1;
+}
+.hz-hero[data-mode="bold"] .hz-bold-breath-light {
+  position: absolute;
+  z-index: 0;
+  left: 25vw;
+  bottom: -15svh;
+  width: 55vw;
+  height: 90svh;
+  background: radial-gradient(ellipse, rgba(11,111,115,.17), transparent 65%);
+  opacity: .12;
+  pointer-events: none;
+  animation: hz-bold-glow 6s ease-in-out infinite alternate;
+}
+@keyframes hz-bold-glow { to { opacity: .22; } }
+.hz-hero .hz-mode-wipe { z-index: 60; }
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .hz-hero[data-mode="bold"] .hz-bold-words { font-size: 7.5vw; }
+  .hz-hero[data-mode="bold"] .hz-bold-info { left: 64vw; width: 32vw; }
+  .hz-hero[data-mode="bold"] .hz-bold-description,
+  .hz-hero[data-mode="bold"] .hz-bold-location { font-size: clamp(13px, 1.5vw, 17px); }
+  .hz-hero[data-mode="bold"] .hz-bold-subject { height: 78svh; }
+  .hz-hero[data-mode="bold"] .hz-bold-bottom { top: 76svh; }
+}
+
+@media (max-width: 767px) {
+  .hz-hero[data-mode="bold"] .hz-bold-words { font-size: clamp(45px, 14vw, 92px); }
+  .hz-hero[data-mode="bold"] .hz-bold-words .hz-bold-left { left: 4vw; top: 13svh; }
+  .hz-hero[data-mode="bold"] .hz-bold-words .hz-bold-right {
+    left: 4vw; right: auto; top: 23svh;
+    text-align: left;
+  }
+  .hz-hero[data-mode="bold"] .hz-bold-subject {
+    left: 53%; bottom: -4svh; height: 62svh;
+  }
+  .hz-hero[data-mode="bold"] .hz-bold-info {
+    left: 4vw; top: 36svh;
+    width: min(51vw, 245px);
+    padding: 9px;
+    background: rgba(247,245,240,.94);
+  }
+  .hz-hero[data-mode="bold"] .hz-bold-info h2 { font-size: 20px; }
+  .hz-hero[data-mode="bold"] .hz-bold-description,
+  .hz-hero[data-mode="bold"] .hz-bold-location { font-size: 11px; margin-bottom: 8px; }
+  .hz-hero[data-mode="bold"] .hz-bold-origin,
+  .hz-hero[data-mode="bold"] .hz-bold-cta,
+  .hz-hero[data-mode="bold"] .hz-bold-contact { font-size: 10px; margin-bottom: 5px; }
+  .hz-hero[data-mode="bold"] .hz-bold-bottom { top: 79svh; left: 4vw; right: 4vw; }
+  .hz-hero[data-mode="bold"] .hz-bold-connector { flex-basis: 10vw; width: 10vw; height: 8px; }
+  .hz-hero[data-mode="bold"] .hz-fit-container { height: 12svh; }
+  .hz-hero[data-mode="bold"] .hz-bottom-mask > span { font-size: clamp(42px, 14vw, 94px); }
+  .hz-hero[data-mode="bold"] .hz-layout-switch { left: auto; right: 4vw; bottom: 2svh; font-size: 12px; }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .hz-hero[data-mode="bold"] .hz-bold-words { font-size: 7vw; }
+  .hz-hero[data-mode="bold"] .hz-bold-words .hz-bold-left,
+  .hz-hero[data-mode="bold"] .hz-bold-words .hz-bold-right { top: 13svh; }
+  .hz-hero[data-mode="bold"] .hz-bold-words .hz-bold-right { left: auto; right: 2.1vw; }
+  .hz-hero[data-mode="bold"] .hz-bold-info { left: 65vw; top: 32svh; width: 29vw; background: transparent; }
+  .hz-hero[data-mode="bold"] .hz-bold-subject { height: 77svh; }
+  .hz-hero[data-mode="bold"] .hz-bold-bottom { top: 73svh; }
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .hz-hero .hz-ink-canvas,
+  .hz-hero .hz-ink-fallback,
+  .hz-hero .hz-fine-content,
+  .hz-hero .hz-fine-bottom,
+  .hz-hero .hz-portrait-stage,
+  .hz-hero .hz-bold-words,
+  .hz-hero .hz-bold-info,
+  .hz-hero .hz-bold-subject { translate: none !important; }
+  .hz-hero[data-mode="bold"] .hz-bold-breath-light { animation: none; }
+}
+
+/* ============================================
+   BOLD HERO — REFERENCE ALIGNMENT FIX
+
+   Only corrects positions and alignment.
+   Fine mode remains unchanged.
+============================================ */
+
+@media (min-width: 768px) {
+
+  .hz-hero[data-mode="bold"] {
+    --bold-gutter: 2.1vw;
+    --bold-right-start: 57%;
+  }
+
+  /* GRAPHIC — top left */
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-left {
+    position: absolute !important;
+    top: 10.6% !important;
+    left: var(--bold-gutter) !important;
+    right: auto !important;
+    text-align: left !important;
+  }
+
+  /* DESIGN — starts exactly above information */
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right {
+    position: absolute !important;
+    top: 10.6% !important;
+    left: var(--bold-right-start) !important;
+    right: auto !important;
+
+    width: calc(
+      100% - var(--bold-right-start) - var(--bold-gutter)
+    ) !important;
+
+    text-align: left !important;
+    white-space: nowrap !important;
+  }
+
+  /* Keep both words at matching size */
+
+  .hz-hero[data-mode="bold"] .hz-bold-words {
+    font-size: clamp(60px, 8.2vw, 170px) !important;
+    line-height: 0.92 !important;
+  }
+
+  /* Information column — aligned with DESIGN */
+
+  .hz-hero[data-mode="bold"] .hz-bold-info {
+    position: absolute !important;
+
+    top: 28% !important;
+    left: var(--bold-right-start) !important;
+    right: auto !important;
+
+    width: min(31vw, 390px) !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    align-items: flex-start !important;
+    text-align: left !important;
+
+    z-index: 25 !important;
+  }
+
+  /* All labels start on the same edge */
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-info > * {
+    width: 100%;
+    margin-left: 0 !important;
+    text-align: left !important;
+  }
+
+  /* Center silhouette between the two columns */
+
+  .hz-hero[data-mode="bold"] .hz-bold-subject {
+    left: 49.5% !important;
+    right: auto !important;
+    z-index: 8 !important;
+  }
+}
+
+/* Tablet adjustment */
+
+@media (min-width: 768px) and (max-width: 1100px) {
+
+  .hz-hero[data-mode="bold"] {
+    --bold-right-start: 57%;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-words {
+    font-size: 7.7vw !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-info {
+    width: 36vw !important;
+  }
+}
+/* BOLD — Prevent portrait and text overlap */
+
+@media (min-width: 768px) {
+  .hz-hero[data-mode="bold"] {
+    --bold-right-start: 61.5%;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-info {
+    left: var(--bold-right-start) !important;
+    top: 28% !important;
+    width: min(30vw, 390px) !important;
+    z-index: 25 !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right {
+    left: var(--bold-right-start) !important;
+    right: auto !important;
+    width: auto !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-subject {
+    left: 48% !important;
+  }
+}
+
+/* ============================================
+   07. BOLD BOTTOM TYPOGRAPHY
+   Black on cream / cream over silhouette
+============================================ */
+
+/* Separate black connector */
+.hz-hero[data-mode="bold"] .hz-bold-connector {
+  position: absolute;
+
+  left: 2.1vw;
+  top: calc(73svh + 9.5svh - 10px);
+
+  width: 13.1vw;
+  height: 20px;
+
+  background: #0a0a0a;
+
+  z-index: 30;
+  transform-origin: left center;
+
+  pointer-events: none;
+}
+
+/*
+  This entire layer uses difference blending.
+
+  White source over cream = nearly black.
+  White source over black = white/cream.
+
+  The text itself must NOT create another
+  isolated blending context.
+*/
+.hz-hero[data-mode="bold"] .hz-bold-bottom {
+  position: absolute;
+
+  left: 15.7vw;
+  right: 2.1vw;
+  top: 73svh;
+
+  height: 19svh;
+
+  z-index: 20;
+
+  display: block;
+
+  background: transparent;
+
+  mix-blend-mode: difference;
+  isolation: auto;
+
+  pointer-events: none;
+}
+
+/* Available width for fitted text */
+.hz-hero[data-mode="bold"] .hz-fit-container {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+
+  overflow: visible;
+  isolation: auto;
+}
+
+/* Reveal container */
+.hz-hero[data-mode="bold"] .hz-bottom-mask {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  isolation: auto;
+  opacity: 1;
+}
+
+/* Bottom text */
+.hz-hero[data-mode="bold"] .hz-bold-bottom-word {
+  display: block;
+  flex-shrink: 0;
+
+  width: max-content;
+  max-width: none;
+
+  font-family: "DM Serif Display", serif;
+
+  font-size: clamp(85px, 12.6vw, 260px);
+  font-weight: 400;
+
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+
+  white-space: nowrap;
+
+  color: #ffffff;
+
+  -webkit-text-stroke: 0;
+  paint-order: normal;
+
+  /* Only the parent performs blending */
+  mix-blend-mode: normal;
+
+  transform-origin: left center;
+}
+
+/* The silhouette is behind the blending layer */
+.hz-hero[data-mode="bold"] .hz-bold-subject {
+  z-index: 8;
+}
+
+/* Desktop/tablet adjustments */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .hz-hero[data-mode="bold"] .hz-bold-bottom {
+    top: 76svh;
+    height: 17svh;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-connector {
+    top: calc(76svh + 8.5svh - 8px);
+    height: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .hz-hero[data-mode="bold"] .hz-bold-bottom {
+    left: 16vw;
+    right: 4vw;
+
+    top: 79svh;
+    height: 12svh;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-connector {
+    left: 4vw;
+    top: calc(79svh + 6svh - 4px);
+
+    width: 10vw;
+    height: 8px;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-bottom-word {
+    font-size: clamp(42px, 14vw, 94px);
+    letter-spacing: -0.055em;
+  }
+}
+
+/* Blending fallback */
+@supports not (mix-blend-mode: difference) {
+  .hz-hero[data-mode="bold"] .hz-bold-bottom {
+    mix-blend-mode: normal;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-bottom-word {
+    color: #0a0a0a;
+  }
+}
+/* ==========================================
+   BOLD — BOTTOM TYPOGRAPHY FINAL ADJUSTMENT
+========================================== */
+
+@media (min-width: 768px) {
+
+  /* Keep silhouette behind the lettering */
+  .hz-hero[data-mode="bold"] .hz-bold-subject {
+    z-index: 8 !important;
+  }
+
+  /* Short connector line */
+  .hz-hero[data-mode="bold"] .hz-bold-connector {
+    position: absolute !important;
+    left: 2.1vw !important;
+    top: calc(73svh + 9.5svh - 8px) !important;
+
+    width: 8.5vw !important;
+    height: 16px !important;
+
+    background: #0a0a0a !important;
+    z-index: 30 !important;
+  }
+
+  /* Reposition word for better horizontal balance */
+  .hz-hero[data-mode="bold"] .hz-bold-bottom {
+    position: absolute !important;
+
+    left: 12vw !important;
+    right: 2.1vw !important;
+    top: 73svh !important;
+
+    height: 19svh !important;
+    z-index: 30 !important;
+
+    background: transparent !important;
+    isolation: auto !important;
+
+    /* White source inverts underlying colors */
+    mix-blend-mode: difference !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-fit-container,
+  .hz-hero[data-mode="bold"] .hz-bottom-mask {
+    isolation: auto !important;
+    background: transparent !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-bottom-word {
+    color: #ffffff !important;
+    opacity: 1 !important;
+
+    mix-blend-mode: normal !important;
+    filter: none !important;
+  }
+}
+/* Hide Fine footer origin while menu is open */
+
+body.hz-menu-is-open .hz-fine-bottom .hz-origin {
+  visibility: hidden !important;
+}
+/* ==========================================
+   BOLD — WIDER DESIGN HEADING
+   Keep height and right edge unchanged
+========================================== */
+
+@media (min-width: 768px) {
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right {
+    right: 2.1vw !important;
+    left: auto !important;
+    width: auto !important;
+    text-align: right !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right > span {
+    display: inline-block !important;
+
+    /* Increase horizontal width only */
+    scale: 1.3 1;
+
+    /* Keep right edge fixed */
+    transform-origin: right center;
+  }
+}
+
+@media (max-width: 767px) {
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right > span {
+    scale: 1 1;
+  }
+}
+
+/* ============================================
+   BOLD HERO — ALIGNMENT & MOBILE REPAIR
+   Fine mode remains unchanged
+============================================ */
+
+/* 1. REMOVE THE STARTING BLACK LINE */
+
+.hz-hero[data-mode="bold"] .hz-bold-connector {
+  display: none !important;
+}
+
+/* 2. FIX THE MISSING D IN DESIGN */
+
+@media (min-width: 768px) {
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right {
+    position: absolute !important;
+    top: 10.6svh !important;
+    left: 61.5vw !important;
+    right: 2.1vw !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+
+    text-align: left !important;
+    overflow: visible !important;
+    clip-path: none !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right > span {
+    display: inline-block !important;
+    width: max-content !important;
+    max-width: none !important;
+
+    scale: 1 1 !important;
+    font-size: clamp(52px, 7.1vw, 150px);
+    white-space: nowrap !important;
+
+    transform-origin: left center !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-info {
+    left: 61.5vw !important;
+    right: auto !important;
+    top: 28svh !important;
+    width: min(35vw, 390px) !important;
+  }
+
+  /* Centre the bottom text across the usable width */
+
+  .hz-hero[data-mode="bold"] .hz-bold-bottom {
+    left: 2.1vw !important;
+    right: 2.1vw !important;
+    top: 74svh !important;
+    height: 18svh !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bottom-mask {
+    overflow: visible !important;
+  }
+}
+
+/* ============================================
+   3. MOBILE — COMPLETE RESPONSIVE LAYOUT
+============================================ */
+
+@media (max-width: 767px) {
+  .hz-hero[data-mode="bold"] {
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100svh !important;
+    overflow: hidden !important;
+  }
+
+  /* Both headings fully inside the screen */
+
+  .hz-hero[data-mode="bold"] .hz-bold-words {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    font-size: clamp(42px, 12.5vw, 74px) !important;
+    line-height: 0.95 !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-left {
+    top: 12svh !important;
+    left: 4vw !important;
+    right: auto !important;
+    width: auto !important;
+    text-align: left !important;
+    overflow: visible !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right {
+    top: 22svh !important;
+    left: 4vw !important;
+    right: auto !important;
+
+    width: auto !important;
+    max-width: 92vw !important;
+
+    text-align: left !important;
+    overflow: visible !important;
+    clip-path: none !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right > span {
+    display: inline-block !important;
+    width: max-content !important;
+    max-width: none !important;
+    scale: 1 1 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Portrait stays bottom anchored */
+
+  .hz-hero[data-mode="bold"] .hz-bold-subject {
+    position: absolute !important;
+
+    left: 69% !important;
+    right: auto !important;
+
+    top: auto !important;
+    bottom: -3svh !important;
+
+    height: 53svh !important;
+    width: auto !important;
+
+    z-index: 8 !important;
+
+    transform: translateX(-50%) !important;
+    pointer-events: none !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-subject img {
+    height: 100% !important;
+    width: auto !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    object-position: bottom center !important;
+  }
+
+  /* Readable information column */
+
+  .hz-hero[data-mode="bold"] .hz-bold-info {
+    position: absolute !important;
+
+    top: 35svh !important;
+    left: 4vw !important;
+    right: auto !important;
+
+    width: 57vw !important;
+    max-width: 245px !important;
+
+    padding: 10px 8px 10px 0 !important;
+
+    background: transparent !important;
+
+    color: #0a0a0a !important;
+    z-index: 25 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    overflow: visible !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-info h2 {
+    font-size: clamp(18px, 5vw, 23px) !important;
+    line-height: 1.05 !important;
+    margin-bottom: 7px !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-description,
+  .hz-hero[data-mode="bold"] .hz-bold-location {
+    font-size: clamp(10px, 2.8vw, 12px) !important;
+    line-height: 1.2 !important;
+    margin-bottom: 9px !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-origin,
+  .hz-hero[data-mode="bold"] .hz-bold-cta {
+    font-size: clamp(10px, 2.7vw, 12px) !important;
+    line-height: 1.2 !important;
+    margin-bottom: 5px !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-contact,
+  .hz-hero[data-mode="bold"]
+  .hz-bold-contact[href^="mailto:"] {
+    font-size: clamp(9px, 2.4vw, 11px) !important;
+    line-height: 1.2 !important;
+    margin-bottom: 5px !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* Bottom word: no connector, fits screen */
+
+  .hz-hero[data-mode="bold"] .hz-bold-bottom {
+    position: absolute !important;
+
+    top: auto !important;
+    bottom: 8svh !important;
+
+    left: 4vw !important;
+    right: 4vw !important;
+
+    width: 92vw !important;
+    height: 8svh !important;
+
+    z-index: 30 !important;
+    overflow: visible !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-fit-container {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bottom-mask {
+    display: flex !important;
+    align-items: center !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    overflow: visible !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-bottom-word {
+    display: block !important;
+    font-size: clamp(38px, 10.5vw, 78px) !important;
+    line-height: 0.9 !important;
+    white-space: nowrap !important;
+    transform-origin: left center !important;
+  }
+
+  /* Layout switch at lower right */
+
+  .hz-hero[data-mode="bold"] .hz-layout-switch {
+    position: absolute !important;
+
+    left: auto !important;
+    right: 4vw !important;
+    bottom: 2svh !important;
+
+    font-size: 12px !important;
+    z-index: 45 !important;
+  }
+}
+
+/* Short landscape mobile screens */
+
+@media (max-width: 767px) and (max-height: 500px) {
+  .hz-hero[data-mode="bold"] .hz-bold-words {
+    font-size: 7vw !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-left,
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right {
+    top: 12svh !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right {
+    left: 58vw !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-info {
+    top: 29svh !important;
+    left: 58vw !important;
+    width: 38vw !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-subject {
+    left: 42% !important;
+    height: 73svh !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-bottom {
+    bottom: 7svh !important;
+  }
+}
+
+/* ============================================
+   BOLD DESKTOP — DESIGN + BIO ALIGNMENT
+============================================ */
+
+@media (min-width: 768px) {
+
+  .hz-hero[data-mode="bold"] {
+    --bold-column-start: 61.5%;
+    --bold-heading-top: 10.6svh;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-words {
+    font-size: clamp(75px, 9.5vw, 190px) !important;
+    line-height: 0.88 !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-left {
+    left: 2.1% !important;
+    top: var(--bold-heading-top) !important;
+    right: auto !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right {
+    left: var(--bold-column-start) !important;
+    top: var(--bold-heading-top) !important;
+    right: auto !important;
+
+    width: 37% !important;
+    text-align: left !important;
+    overflow: visible !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right > span {
+    display: inline-block !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+
+    scale: 1 1 !important;
+    width: max-content !important;
+    white-space: nowrap !important;
+
+    transform-origin: left center !important;
+  }
+
+  /* Bio follows the heading rather than
+     using a disconnected fixed position. */
+
+  .hz-hero[data-mode="bold"] .hz-bold-info {
+    left: var(--bold-column-start) !important;
+    top: calc(
+      var(--bold-heading-top) + 9.5vw + 8px
+    ) !important;
+
+    width: min(34vw, 390px) !important;
+    padding: 0 !important;
+    background: transparent !important;
+
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+}
+
+/* ============================================
+   BOLD MOBILE — CLEAN COMPOSITION
+============================================ */
+
+@media (max-width: 767px) {
+
+  .hz-hero[data-mode="bold"] .hz-bold-words {
+    font-size: clamp(43px, 12.5vw, 76px) !important;
+    line-height: 0.94 !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-left {
+    top: 12svh !important;
+    left: 4vw !important;
+  }
+
+  .hz-hero[data-mode="bold"]
+  .hz-bold-words .hz-bold-right {
+    top: 22svh !important;
+    left: 4vw !important;
+    right: auto !important;
+
+    width: 92vw !important;
+    text-align: left !important;
+    overflow: visible !important;
+  }
+
+  /* Text column with no white rectangle */
+
+  .hz-hero[data-mode="bold"] .hz-bold-info {
+    top: 36svh !important;
+    left: 4vw !important;
+
+    width: 54vw !important;
+    max-width: 240px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+
+    z-index: 25 !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-info h2 {
+    font-size: clamp(18px, 5vw, 23px) !important;
+    margin-bottom: 7px !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-description,
+  .hz-hero[data-mode="bold"] .hz-bold-location {
+    font-size: clamp(10px, 2.8vw, 12px) !important;
+    line-height: 1.2 !important;
+    margin-bottom: 9px !important;
+  }
+
+  /* Keep portrait in the right portion,
+     away from the information column */
+
+  .hz-hero[data-mode="bold"] .hz-bold-subject {
+    left: 76% !important;
+    bottom: -3svh !important;
+    top: auto !important;
+
+    height: 49svh !important;
+    width: auto !important;
+
+    z-index: 8 !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-bold-subject img {
+    display: block !important;
+    width: auto !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  /* Bottom typography and layout control */
+
+  .hz-hero[data-mode="bold"] .hz-bold-bottom {
+    left: 4vw !important;
+    right: 4vw !important;
+    width: 92vw !important;
+
+    top: auto !important;
+    bottom: 8svh !important;
+    height: 8svh !important;
+  }
+
+  .hz-hero[data-mode="bold"] .hz-layout-switch {
+    right: 4vw !important;
+    bottom: 2svh !important;
+    z-index: 45 !important;
+  }
+}
+/* ==========================================
+   HOME FINE MODE — CONTACT CLOUD BACKGROUND
+   BOLD MODE REMAINS UNCHANGED
+========================================== */
+
+.hz-hero[data-mode="fine"] {
+  background: #050b0d;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Contact page's original animated shader */
+.hz-home-contact-cloud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hz-home-contact-cloud .hz-about-cloud-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+.hz-home-contact-cloud .hz-about-cloud-canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 1;
+}
+
+/* Disable previous Fine background layers */
+.hz-hero[data-mode="fine"] .hz-ink-fallback,
+.hz-hero[data-mode="fine"] .hz-ink-canvas,
+.hz-hero[data-mode="fine"] .hz-ink-shade {
+  display: none !important;
+}
+
+/* Keep existing Fine content above clouds */
+.hz-hero[data-mode="fine"] .hz-fine-panel {
+  z-index: 2;
+}
+
+.hz-hero[data-mode="fine"] .hz-portrait-stage {
+  z-index: 3;
+}
+
+.hz-hero[data-mode="fine"] .hz-fine-bottom {
+  z-index: 4;
+}
+
+.hz-hero[data-mode="fine"] .hz-layout-switch {
+  z-index: 10;
+}
+
+/* Restore original Bold background */
+.hz-hero[data-mode="bold"] {
+  background: #f7f5f0 !important;
+}

@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function NotFound(){return <div className="shell" style={{paddingTop:200,paddingBottom:140}}><h1 className="section-title">404 / Not found</h1><p style={{margin:'30px 0'}}>That page does not exist.</p><Link className="pill" href="/">Back home ↗</Link></div>}

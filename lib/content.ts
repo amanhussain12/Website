@@ -1,0 +1,10 @@
+import {siteConfig as c} from './site-config';
+import {createAdminClient} from './supabase/admin';
+export const hasDB=()=>Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY&&process.env.SUPABASE_SERVICE_ROLE_KEY)&&!process.env.NEXT_PUBLIC_SUPABASE_URL?.includes('YOUR_PROJECT');
+export async function table(name:string, fallback:any, options?:{eq?:[string,string],order?:string}):Promise<any>{
+ if(!hasDB())return fallback;
+ try{let q:any=createAdminClient().from(name).select('*');if(options?.eq)q=q.eq(...options.eq);if(options?.order)q=q.order(options.order);const {data,error}=await q;if(error)throw error;return data??fallback}catch(e){console.error('Content fetch error',name,e);return fallback}
+}
+export async function singleton(name:string, fallback:any){const rows=await table(name,[fallback]);return rows?.[0]??fallback}
+export const defaults={settings:c.settings,hero:c.hero,about:c.about,contact:c.contact,services:c.services.map((a,i)=>({id:String(i),title:a[0],bullets:a.slice(1),position:i+1,visible:true})),projects:c.projects.map((a,i)=>({id:String(i),title:a[0],slug:a[1],category:a[0],position:i+1,description:'',published:true,featured:true,cover_url:null})),testimonials:c.testimonials.map((a,i)=>({id:String(i),name:a[0],role:a[1],quote:a[2],visible:true,position:i+1})),stats:[]};
+export async function getSite(){const [settings,hero,about,contact,services,projects,testimonials,stats]=await Promise.all([singleton('site_settings',defaults.settings),singleton('hero',defaults.hero),singleton('about',defaults.about),singleton('contact_info',defaults.contact),table('services',defaults.services,{order:'position'}),table('projects',defaults.projects,{order:'position'}),table('testimonials',defaults.testimonials,{order:'position'}),table('stats',[],{order:'position'})]);return {settings,hero,about,contact,services:services.filter((x:any)=>x.visible),projects:projects.filter((x:any)=>x.published),testimonials:testimonials.filter((x:any)=>x.visible),stats:stats.filter((x:any)=>x.visible)};}

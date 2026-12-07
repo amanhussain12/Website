@@ -1,0 +1,1 @@
+'use client';export default function Error({reset}:{error:Error;reset:()=>void}){return <div className="shell" style={{paddingTop:200,paddingBottom:140}}><h1 className="section-title">Something went wrong</h1><button onClick={reset} className="pill" style={{marginTop:30}}>Try again</button></div>}

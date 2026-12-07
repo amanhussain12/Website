@@ -1,0 +1,426 @@
+
+/* ==========================================
+   HUZAIFA — IMMERSIVE PORTFOLIO WALL
+   Full-screen, reference-inspired gallery
+========================================== */
+
+.hz-wall-page {
+  --tile-size: clamp(310px, 25.5vw, 450px);
+  --tile-gap: clamp(35px, 4vw, 72px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: #111;
+  color: #fff;
+}
+
+.hz-wall-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+
+.hz-wall-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.hz-wall-viewport.is-dragging,
+.hz-wall-viewport.is-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+.hz-wall-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--tile-size);
+  gap: var(--tile-gap);
+
+  width: max-content;
+  min-width: 100%;
+  height: max-content;
+  min-height: 100%;
+
+  align-content: center;
+  justify-content: start;
+
+  padding:
+    clamp(30px, 5vh, 80px)
+    clamp(20px, 3vw, 65px);
+}
+
+.hz-wall-tile {
+  position: relative;
+  display: block;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  overflow: hidden;
+
+  
+  border-radius: clamp(38px, 3.8vw, 68px);
+  background: #222;
+
+  color: #fff;
+  text-decoration: none;
+
+  transform: translateZ(0);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.4s ease;
+}
+
+.hz-wall-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.65s ease;
+}
+
+.hz-wall-tile:hover img {
+  transform: scale(1.065);
+}
+
+.hz-wall-tile:hover {
+  filter: brightness(1.08);
+}
+
+.hz-wall-tile:focus-visible {
+  outline: 3px solid #19c6bf;
+  outline-offset: 3px;
+}
+
+/* Small captions like the reference video */
+
+.hz-wall-tile-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 10px;
+  left: 11px;
+  right: 11px;
+
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(9px, 0.6vw, 12px);
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: #fff;
+
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.8),
+    0 2px 12px rgba(0, 0, 0, 0.6);
+
+  pointer-events: none;
+}
+
+/* Temporary abstract artwork.
+   Replaced automatically by project.cover images. */
+
+.hz-wall-dummy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--tile-light),
+    var(--tile-dark)
+  );
+}
+
+.hz-wall-dummy-shape {
+  position: absolute;
+  width: 84%;
+  height: 84%;
+  border-radius: 28%;
+  border: 30px solid rgba(255, 255, 255, 0.14);
+  transform: rotate(-28deg) translate(18%, -7%);
+}
+
+.hz-wall-dummy-initial {
+  position: relative;
+  z-index: 1;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: calc(var(--tile-size) * 0.38);
+  line-height: 1;
+  opacity: 0.75;
+  text-shadow: 0 3px 25px rgba(0, 0, 0, 0.12);
+}
+
+.hz-wall-tone-teal {
+  --tile-light: #268d91;
+  --tile-dark: #102c30;
+}
+
+.hz-wall-tone-sand {
+  --tile-light: #d8bda4;
+  --tile-dark: #6b524a;
+}
+
+.hz-wall-tone-pink {
+  --tile-light: #d28ba5;
+  --tile-dark: #603348;
+}
+
+.hz-wall-tone-blue {
+  --tile-light: #84b1c3;
+  --tile-dark: #26475e;
+}
+
+.hz-wall-tone-olive {
+  --tile-light: #a6ad7e;
+  --tile-dark: #384532;
+}
+
+.hz-wall-tone-orange {
+  --tile-light: #e4a178;
+  --tile-dark: #773c31;
+}
+
+.hz-wall-tone-cream {
+  --tile-light: #e7d7c2;
+  --tile-dark: #9d8383;
+}
+
+.hz-wall-tone-purple {
+  --tile-light: #a28bb9;
+  --tile-dark: #44355e;
+}
+
+.hz-wall-tone-mint {
+  --tile-light: #7dcfc2;
+  --tile-dark: #23685e;
+}
+
+.hz-wall-tone-red {
+  --tile-light: #df817e;
+  --tile-dark: #682b35;
+}
+
+/* Hide site chrome only on the Work route.
+   Other pages are completely unaffected. */
+
+body:has(.hz-wall-page) {
+  overflow: hidden !important;
+  background: #111 !important;
+}
+
+body:has(.hz-wall-page) .hz-header,
+body:has(.hz-wall-page) .hz-site-footer {
+  display: none !important;
+}
+
+/* Mobile: compact square tiles and native swipe */
+@media (max-width: 767px) {
+  .hz-wall-page {
+    --tile-size: clamp(185px, 65vw, 290px);
+    --tile-gap: clamp(22px, 6vw, 38px);
+  }
+
+  .hz-wall-grid {
+    padding: 24px;
+  }
+
+  .hz-wall-tile {
+    border-radius: clamp(28px, 7vw, 46px);
+  }
+  .hz-wall-tile-caption {
+    font-size: 9px;
+    bottom: 8px;
+    left: 9px;
+    right: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hz-wall-page *,
+  .hz-wall-page *::before,
+  .hz-wall-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   FINAL WORK WALL REFINEMENTS
+   Spacing, mobile and back button
+========================================= */
+
+/* Desktop: preserve tile size, refine spacing */
+@media (min-width: 768px) {
+  .hz-wall-page {
+    --tile-gap: clamp(40px, 3.5vw, 65px);
+  }
+
+  .hz-wall-grid {
+    padding: 0 30px;
+  }
+}
+
+/* Back to Home */
+.hz-wall-back {
+  position: fixed;
+  top: 24px;
+  right: 28px;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+
+  background: #fefff8;
+  color: #101010;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+
+  box-shadow: 0 5px 24px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.hz-wall-back:hover {
+  transform: rotate(90deg);
+  background: #19c6bf;
+}
+
+.hz-wall-back:focus-visible {
+  outline: 3px solid #19c6bf;
+  outline-offset: 4px;
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .hz-wall-page {
+    --tile-size: clamp(150px, 57vw, 235px);
+    --tile-gap: clamp(16px, 5vw, 25px);
+    height: 100dvh;
+  }
+
+  .hz-wall-viewport {
+    inset: 0;
+    overflow: auto;
+    touch-action: pan-x pan-y;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hz-wall-grid {
+    padding: 15px;
+  }
+
+  .hz-wall-tile {
+    border-radius: clamp(24px, 7vw, 38px);
+  }
+
+  .hz-wall-dummy-initial {
+    font-size: calc(var(--tile-size) * 0.32);
+  }
+
+  .hz-wall-tile-caption {
+    font-size: 10px;
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .hz-wall-back {
+    top: 16px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    font-size: 28px;
+  }
+}
+
+/* =========================================
+   WORK WALL — SPACING & CAPTION FIX
+========================================= */
+
+/* Prevent excessive empty space at grid edges */
+.hz-wall-grid {
+  min-width: max-content;
+  min-height: max-content;
+  align-content: start;
+  justify-content: start;
+  padding: 0 !important;
+}
+
+/* Keep tiles visually consistent */
+.hz-wall-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Professional caption overlay */
+.hz-wall-tile-caption {
+  position: absolute;
+  z-index: 5;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: flex;
+  align-items: flex-end;
+
+  min-height: 85px;
+  padding: 35px 22px 22px;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72),
+    rgba(0, 0, 0, 0)
+  );
+
+  color: #ffffff;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(16px, 1.2vw, 23px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+
+  text-align: left;
+  text-shadow: none;
+
+  white-space: normal;
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+
+/* Remove edge clipping on mobile */
+@media (max-width: 767px) {
+  .hz-wall-page {
+    --tile-size: clamp(185px, 66vw, 285px);
+    --tile-gap: 22px;
+  }
+
+  .hz-wall-grid {
+    padding: 0 !important;
+  }
+
+  .hz-wall-tile {
+    border-radius: 30px;
+  }
+
+  .hz-wall-tile-caption {
+    min-height: 70px;
+    padding: 28px 16px 17px;
+    font-size: 16px;
+  }
+}
